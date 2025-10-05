@@ -49,3 +49,32 @@ def length_counting(filtering_seqs, length_bounds_min, length_bounds_max):
             filtered_seqs[seq] = filtering_seqs[seq]
 
     return filtered_seqs
+
+def quality_counting(filtering_seqs, quality_threshold):
+    """
+
+    Filters the dictionary with sequences by mean quality (phred33) of sequence
+
+    Arguments:
+    filtering_seqs - A dictionary with sequences to filter out: dict
+    quality_threshold - Minimum mean quality of sequence: int \ float
+
+    Returns dict.
+
+    """
+
+    filtered_seqs = {}
+
+    for seq in filtering_seqs:
+
+        quality = 0
+
+        for index in range(len(filtering_seqs[seq][1])):
+            quality += ord(filtering_seqs[seq][1][index]) - 33
+
+        quality /= len(filtering_seqs[seq][1])
+
+        if quality >= quality_threshold:
+            filtered_seqs[seq] = filtering_seqs[seq]
+
+    return filtered_seqs
