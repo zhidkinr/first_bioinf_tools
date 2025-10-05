@@ -1,6 +1,7 @@
 from add_modules import fastq
 from add_modules import rna_dna
 
+
 def run_dna_rna_tools(*sequences):  # Choosing function
 
     function = sequences[-1]  # Saving function name
@@ -37,6 +38,7 @@ def run_dna_rna_tools(*sequences):  # Choosing function
         return output[0]
     else:
         return output
+
 
 def filter_fastq(
     seqs, gc_bounds=(0, 100), length_bounds=(0, 2**32), quality_threshold=0
