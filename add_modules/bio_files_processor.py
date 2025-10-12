@@ -1,6 +1,6 @@
 import os
 
-def convert_multiline_fasta_to_oneline(input_fasta = "input.fasta", output_fasta = "output.fasta"):
+def convert_multiline_fasta_to_oneline(input_fasta, output_fasta):
     
     """
     
@@ -23,3 +23,30 @@ def convert_multiline_fasta_to_oneline(input_fasta = "input.fasta", output_fasta
                 output_file.write(line)
             else:
                 output_file.write(line.replace("\n", ""))
+
+
+def parse_blast_output(input_file, output_file):
+    
+    """
+    
+    The function selects names of proteins closest to query protein and writes them to a new file in alphabetical order.
+
+    Arguments:
+    input_file - The path to input TXT-file: str.
+    output_file - The path to output TXT-file: str.
+    
+    """
+    
+    names_proteins = list()
+    
+    with open(input_file, 'r') as input_txt, open(output_file, 'w') as output_txt:
+        
+        for line in input_txt:
+            if line.startswith('Description'):
+                string = input_txt.readline()
+                names_proteins.append(string[:65] + "\n")
+        
+        names_proteins.sort()       
+        
+        for name in names_proteins:
+            output_txt.write(name)
