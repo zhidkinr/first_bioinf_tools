@@ -1,3 +1,5 @@
+import os
+
 def gc_counting(sequence, gc_bounds_min, gc_bounds_max):
     """
 
@@ -57,3 +59,40 @@ def quality_counting(quality, quality_threshold):
     mean_quality /= len(quality)
 
     return mean_quality >= quality_threshold
+
+
+def fastq_read(input_fastq, number_read):
+    
+    """
+    
+    The function allows to read information on a single read from FASTQ-file.
+    
+    Arguments:
+    input_fastq - The path to input FASTQ-file: str.
+    number_read - The number of read number to be extracted from FASTQ-file: int.
+    
+    Returns dict, bool.
+    
+    """
+    
+    name = ""
+    sequence = ""
+    quality = ""
+    end_file = False
+    full_read = {}
+    
+    with open(input_fastq, 'r') as fastq_file:
+        for i in range(0, number_read * 4):
+            fastq_file.readline()
+            
+        name = fastq_file.readline()
+        
+        if not (name == ""):
+            sequence = fastq_file.readline()
+            fastq_file.readline()
+            quality = fastq_file.readline()
+            full_read[name.replace("\n", "")] = (sequence.replace("\n", ""), quality.replace("\n", ""))
+        else:
+            end_file = True
+            
+    return full_read, end_file
