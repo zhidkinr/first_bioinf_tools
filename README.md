@@ -31,9 +31,10 @@ But the last one should contain information about the `operation_name` being per
 - `complement` — returns the complementary sequence
 - `reverse_complement` — returns the reverse complementary sequence
 
-`filter_fastq(seqs, gc_bounds, length_bounds, quality_threshold)` - implements work with nucleotide sequences in the fastq-format:
+`filter_fastq(input_fastq, output_fastq, gc_bounds, length_bounds, quality_threshold)` - implements work with nucleotide sequences in the fastq-format:
 
-- `seqs` - is a dictionary consisting of fastq sequences with the structure: the key is the sequence name, the value is a tuple of two strings: sequence and quality.
+- `input_fastq` - is a path to input FASTQ-file.
+- `output_fastq` - is a path to output FASTQ-file.
 - `gc_bounds` - is an interval of GC-content (in percent) for filtering (default is `(0, 100)`). If set as a single number, it defines the upper bound.
 - `length_bounds` - is an interval of length for filtering (default is `(0, 2**32)`). If set as a single number, it defines the upper bound.
 - `quality_threshold` - is a threshold of mean quality (phred33 scale) (default is `0`).
@@ -53,40 +54,60 @@ run_dna_rna_tools('ATG', 'aT', 'reverse') # ['GTA', 'Ta']
 
 Examples of `filter_fastq` work:
 
-~~~python
-filter_fastq({
-				# 'name' : ('sequence', 'quality')
-				'@name1': ('ATGC', '????'),
-				'@name2': ('A', '!'),
-				'@name3': ('GCGC', '@@@@')				
-			}, gc_bounds = (51, 100))
+input_file contains:
 
-# output 	{
-				'@name3': ('GCGC', '@@@@')
-			}
-			
-filter_fastq({
-				# 'name' : ('sequence', 'quality')
-				'@name1': ('ATGC', '????'),
-				'@name2': ('A', '!'),
-				'@name3': ('GCGC', '@@@@')				
-			}, length_bounds = (4))
-
-# output 	{
-				'@name1': ('ATGC', '????'),
-				'@name3': ('GCGC', '@@@@')
-			}
-			
-filter_fastq({
-				# 'name' : ('sequence', 'quality')
-				'@name1': ('ATGC', '????'),
-				'@name2': ('A', '@'),
-				'@name3': ('GCGC', '!!!!')				
-			}, quality_threshold = (30))
-
-# output 	{
-				'@name1': ('ATGC', '????'),
-				'@name2': ('A', '@')
-			}			
 ~~~
+@name1
+ATGC
++name1
+'????')
+@name2
+A
++name2
+!
+@name3
+GCGC
++name3
+@@@@
+~~~
+
+After running `filter_fastq(input_fastq, output_fastq, gc_bounds = (51, 100))` output_file contains:
+
+~~~
+@name3
+GCGC
++name3
+@@@@
+~~~
+
+After running `filter_fastq(input_fastq, output_fastq, length_bounds = 4)` output_file contains:
+
+~~~
+@name1
+ATGC
++name1
+'????')
+@name2
+A
++name2
+!
+@name3
+GCGC
++name3
+@@@@
+~~~
+
+After running `filter_fastq(input_fastq, output_fastq, quality_threshold = 30)` output_file contains:
+
+~~~
+@name1
+ATGC
++name1
+'????')
+@name2
+A
++name2
+!
+~~~
+
 

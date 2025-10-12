@@ -1,4 +1,14 @@
-def is_nucleic_acid(sequence):  # Checking the sequence
+def is_nucleic_acid(sequence):
+    """
+
+    The function determines whether a given string is a nucleotide sequence
+
+    Arguments:
+    sequence - A string of a nucleotide sequence: str
+
+    Returns bool.
+
+    """
 
     sequence = sequence.upper()
 
@@ -6,16 +16,22 @@ def is_nucleic_acid(sequence):  # Checking the sequence
     set_nucls = set("ATGCU")
     set_prohib_nucls = set("TU")
 
-    is_nucl = set_chars <= set_nucls
-    exist_nucl = not (set_prohib_nucls <= set_chars)
+    is_nucl = (set_chars <= set_nucls) and not (set_prohib_nucls <= set_chars)
 
-    if is_nucl and exist_nucl:
-        return True
-    else:
-        return False
+    return is_nucl
 
 
-def transcribe(sequence):  # Transcription function
+def transcribe(sequence):
+    """
+
+    The function transcribes the input sequence in the same direction
+
+    Arguments:
+    sequence - A string of a nucleotide sequence: str
+
+    Returns str.
+
+    """
 
     if is_nucleic_acid(sequence):
 
@@ -24,55 +40,87 @@ def transcribe(sequence):  # Transcription function
         return sequence
 
     else:
-        return "Error in sequence"
+        return None
 
 
-def reverse(sequence):  # Reverse function
+def reverse(sequence):
+    """
+
+    The function reverses the input sequence in the same direction
+
+    Arguments:
+    sequence - A string of a nucleotide sequence: str
+
+    Returns str.
+
+    """
 
     if is_nucleic_acid(sequence):
-
-        sequence = sequence[::-1]
-        return sequence
-
+        return sequence[::-1]
     else:
-        return "Error in sequence"
+        return None
 
 
-def complement(sequence):  # Complement function
+def complement(sequence):
+    """
 
-    comp_rule = {
-        "A": "T",
-        "T": "A",
-        "C": "G",
-        "G": "C",
-        "a": "t",
-        "t": "a",
-        "c": "g",
-        "g": "c",
-    }
+    The function generates a complementary sequence based on the input sequence in the same direction
+
+    Arguments:
+    sequence - A string of a nucleotide sequence: str
+
+    Returns str.
+
+    """
+
     comp_sequence = str()
 
     if is_nucleic_acid(sequence):
+        if ("T" in sequence) or ("t" in sequence):
+            comp_rule = {
+                "A": "T",
+                "T": "A",
+                "C": "G",
+                "G": "C",
+                "a": "t",
+                "t": "a",
+                "c": "g",
+                "g": "c",
+            }
+        else:
+            comp_rule = {
+                "A": "U",
+                "U": "A",
+                "C": "G",
+                "G": "C",
+                "a": "u",
+                "u": "a",
+                "c": "g",
+                "g": "c",
+            }
 
-        for i in sequence:
-            comp_sequence += comp_rule[i]
+        for nucleotide in sequence:
+            comp_sequence += comp_rule[nucleotide]
 
         return comp_sequence
 
     else:
-        return "Error in sequence"
+        return None
 
 
-def reverse_complement(sequence):  # Reverse and complement function
+def reverse_complement(sequence):
+    """
 
-    rev_sequence = str()
-    comp_rev_sequence = str()
+    The function generates a complementary sequence based on the input sequence in the opposite direction
+
+    Arguments:
+    sequence - A string of a nucleotide sequence: str
+
+    Returns str.
+
+    """
 
     if is_nucleic_acid(sequence):
-        rev_sequence = reverse(sequence)
-        comp_rev_sequence = complement(rev_sequence)
-
-        return comp_rev_sequence
-
+        return complement(reverse(sequence))
     else:
-        return "Error in sequence"
+        return None
