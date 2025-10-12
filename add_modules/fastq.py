@@ -96,3 +96,32 @@ def fastq_read(input_fastq, number_read):
             end_file = True
             
     return full_read, end_file
+
+
+def fastq_write(output_fastq, name, sequence, quality):
+    
+    """
+    
+    The function allows to write information on a single read to FASTQ-file.
+    
+    Arguments:
+    output_fastq - The path to output FASTQ-file: str.
+    name - Name of read number to be written to FASTQ-file: str.
+    sequence - Nucleotide sequence of read to be written to FASTQ-file: str.
+    quality - Quality sequence of read to be written to FASTQ-file: str.
+    
+    """
+    
+    if not(os.path.isdir("filtered")):
+        os.makedirs("filtered")    
+    
+    output_fastq_in_dir = os.path.join("filtered", output_fastq)
+    
+    with open(output_fastq_in_dir, 'a') as fastq_file:
+        fastq_file.write(name + "\n")
+        fastq_file.write(sequence + "\n")
+        fastq_file.write(name.replace('@', '+') + "\n")
+        fastq_file.write(quality + "\n")
+
+
+
