@@ -1,14 +1,14 @@
 import add_modules.fastq as fastq
 import add_modules.rna_dna as rna_dna
 
-def run_dna_rna_tools(*sequences):
+def run_dna_rna_tools(*sequences: str):
     
     """
     
     The function allows you to perform basic operations with nucleotide sequences.
     
     Arguments:
-    sequence - Strings of nucleotide sequences, the last one MUST BE the name* of the operation being performed: str
+    sequences - Strings of nucleotide sequences, the last one MUST BE the name* of the operation being performed: str
     
     *Names of performing operations:
         'is_nucleic_acid' - determines whether a given string is a nucleotide sequence
@@ -49,7 +49,7 @@ def run_dna_rna_tools(*sequences):
     else:
         return output
 
-def filter_fastq(input_fastq, output_fastq, gc_bounds=(0, 100), length_bounds=(0, 2**32), quality_threshold=0):
+def filter_fastq(input_fastq: str, output_fastq: str, gc_bounds: int | tuple=(0, 100), length_bounds: int | tuple=(0, 2**32), quality_threshold: int=0):
     
     """
     
@@ -67,14 +67,13 @@ def filter_fastq(input_fastq, output_fastq, gc_bounds=(0, 100), length_bounds=(0
     seq = {}
     number_read = 0
     end_file = False
+    if isinstance(gc_bounds, (int, float)):
+        gc_bounds = (0, gc_bounds)
+    if isinstance(length_bounds, (int, float)):
+        length_bounds = (0, length_bounds)
     
-    while not(end_file):
+    while not end_file:
         seq, end_file = fastq.fastq_read(input_fastq, number_read)
-        
-        if isinstance(gc_bounds, (int, float)):
-            gc_bounds = (0, gc_bounds)
-        if isinstance(length_bounds, (int, float)):
-            length_bounds = (0, length_bounds)
         
         for name, (sequence, quality) in seq.items():
         
@@ -84,3 +83,4 @@ def filter_fastq(input_fastq, output_fastq, gc_bounds=(0, 100), length_bounds=(0
         number_read += 1
     
     return
+

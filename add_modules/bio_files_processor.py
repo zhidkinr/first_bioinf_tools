@@ -1,6 +1,6 @@
 import os
 
-def convert_multiline_fasta_to_oneline(input_fasta, output_fasta):
+def convert_multiline_fasta_to_oneline(input_fasta: str, output_fasta: str):
     
     """
     
@@ -22,10 +22,10 @@ def convert_multiline_fasta_to_oneline(input_fasta, output_fasta):
                 output_file.write("\n")
                 output_file.write(line)
             else:
-                output_file.write(line.replace("\n", ""))
+                output_file.write(line.rstrip())
 
 
-def parse_blast_output(input_file, output_file):
+def parse_blast_output(input_file: str, output_file: str):
     
     """
     
@@ -42,11 +42,13 @@ def parse_blast_output(input_file, output_file):
     with open(input_file, 'r') as input_txt, open(output_file, 'w') as output_txt:
         
         for line in input_txt:
-            if line.startswith('Description'):
-                string = input_txt.readline()
-                names_proteins.append(string[:65] + "\n")
+            if line.startswith('Sequences producing significant alignments:'):
+                end = input_txt.readline().find('Scientific')
+                input_txt.readline()
+                names_proteins.append(input_txt.readline()[:end] + "\n")
         
         names_proteins.sort()       
         
         for name in names_proteins:
             output_txt.write(name)
+
