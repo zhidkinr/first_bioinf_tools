@@ -63,7 +63,7 @@ class NucleicAcidSequence(BiologicalSequence):
         return self.__class__(self.sequence[::-1])
 
     def reverse_complement(self):
-         """Generate the reverse complementary sequence."""
+        """Generate the reverse complementary sequence."""
         return self.complement().reverse()
 
 
@@ -97,7 +97,7 @@ class AminoAcidSequence(BiologicalSequence):
         return (set(self.sequence.upper()) <= self.AMINO_ALPHABET)
 
     def get_molecular_weight(self):
-         """Calculate molecular weight of the protein."""
+        """Calculate molecular weight of the protein."""
         return len(self.sequence) * 110
 
 
