@@ -2,6 +2,9 @@ import os
 from abc import ABC, abstractmethod
 from Bio import SeqIO
 from Bio.SeqUtils import gc_fraction
+import argparse
+import sys
+from loguru import logger
 
 class BiologicalSequence(ABC):
     """
@@ -197,3 +200,34 @@ def parse_blast_output(input_file: str, output_file: str):
         for name in names_proteins:
             output_txt.write(name)
 
+logger.remove()
+logger.add("first_bioinf_tools.log", rotation="1 MB")
+        
+def main():
+    parser = argparse.ArgumentParser()
+    
+    parser.add_argument("--input", "-i", required=True, help="Path to input FASTQ")
+    parser.add_argument("--output", "-o", required=True, help="Path to output FASTQ")
+    parser.add_argument("--min_gc", type=float, default=0, help="Minimum value of GC-content")
+    parser.add_argument("--max_gc", type=float, default=100, help="Maximum value of GC-content")
+    parser.add_argument("--min_len", type=int, default=0, help="Minimum length of sequences")
+    parser.add_argument("--max_len", type=int, default=2**32, help="Maximum length of sequences")
+    parser.add_argument("--quality", type=int, default=0, help="Quality threshold of sequences")
+
+    args = parser.parse_args()
+
+    logger.info(f"Running filtering file: {args.input}")
+
+    try:
+        filter_fastq(
+            args.input,
+            args.output, 
+            gc_bounds=(args.min_gc, args.max_gc),
+            length_bounds=(args.min_len, args.max_len),
+            quality_threshold=args.quality)
+        logger.info("Filtering finished successfully")
+    except Exception as e:
+        logger.error(f"Something gone wrong: {e}")
+    
+if __name__ == "__main__":
+    main()
